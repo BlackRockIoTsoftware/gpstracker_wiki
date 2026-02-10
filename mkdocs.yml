@@ -1,0 +1,87 @@
+# ===================== 基础站点配置 =====================
+site_name: BlackRockIoT Tracker Wiki          # 浏览器标签显示的站点名称
+site_description: BlackRockIoT GPS追踪器技术文档库          # 站点描述（SEO用）
+site_author: BlackRockIoT              # 作者/团队名称
+site_url: https://github.com/BlackRockIoTsoftware/gpstracker_wiki.git    # 本地预览地址（部署时替换为正式域名）
+site_dir: site                      # 生成的静态文件存放目录
+# 部署配置（关键）
+repo_url: https://github.com/BlackRockIoTsoftware/gpstracker_wiki.git  # 你的仓库地址
+remote_branch: gh-pages  # 部署到 gh-pages 分支（GitHub Pages 标准分支）
+remote_name: origin  # 远程仓库名称，默认 origin 即可
+
+# ===================== 主题配置（核心） =====================
+theme:
+  name: material                    # 使用Material主题
+  language: zh                      # 默认界面语言（中文）
+  # 可选：添加logo/图标（放在docs/assets/下，不需要可注释）
+  logo: assets/logo.png
+  # favicon: assets/favicon.ico
+  # 核心功能开关（仅保留必要项）
+  features:
+    - navigation.tabs               # 顶部标签导航
+    - navigation.sections           # 导航分组
+    - navigation.top                # 返回顶部按钮
+    - content.code.copy             # 代码块复制按钮（无插件也支持）
+  # 可选：浅色/深色模式（不需要可注释）
+  palette:
+    - scheme: default               # 浅色模式
+      primary: indigo               # 主色调
+      accent: indigo                # 强调色
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到深色模式
+    - scheme: slate                 # 深色模式
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: 切换到浅色模式
+
+# ===================== 导航菜单（中英文对应） =====================
+nav:
+  # 中文导航
+  - 首页: zh/index.md
+  - 产品系列:
+      - BR01 车载定位器: zh/products/BR01.md
+      - BR05 车载定位器: zh/products/BR05.md
+  - 通信协议:
+      - 黑石协议06: zh/protocol/06.md
+      - 黑石协议808: zh/protocol/808.md
+  - FAQ 常见问题: zh/faq.md
+  - 关于我们: zh/about.md
+
+  # 英文导航（和中文结构完全对应）
+  - Home: en/index.md
+  - Products:
+      - BR01 wired gpstracker: en/products/BR01.md
+      - BR05 wired gpstracker: en/products/BR05.md
+  - Protocol:
+      - 06 Protocol: en/protocol/06.md
+      - 808 Protocol: en/protocol/808.md
+  - FAQ: en/faq.md
+  - About us: en/about.md
+
+# ===================== 多语言切换器（核心！） =====================
+extra:
+  alternate:
+    - name: 中文                    # 切换器显示名称
+      link: /zh/                   # 中文文档根路径
+      lang: zh-CN                  # 精确语言代码
+    - name: English                # 切换器显示名称
+      link: /en/                   # 英文文档根路径
+      lang: en-US                  # 精确语言代码
+
+# ===================== 自定义资源（可选，不需要可注释） =====================
+# extra_css:
+#   - stylesheets/extra.css
+# extra_javascript:
+#   - javascripts/extra.js
+
+# ===================== 扩展Markdown语法（基础版） =====================
+markdown_extensions:
+  - admonition                     # 提示框（note/warning/info）
+  - tables                         # 表格支持
+  - toc:                           # 自动生成目录
+      permalink: true              # 目录锚点链接
+  - pymdownx.highlight:            # 代码高亮（基础版，无插件也支持）
+      anchor_linenums: true        # 代码行号锚点
